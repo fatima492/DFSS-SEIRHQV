@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article."
+title: "Reproducibility package: Dynamic fuzzy soft set based SEIRHQV epidemic model with time-dependent uncertainty"
+type: software
+repository-code: "https://github.com/fatima492/DFSS-SEIRHQV"
+authors:
+  - family-names: Razaq
+    given-names: Fatima
+    orcid: "https://orcid.org/0009-0006-4355-1592"
+  - family-names: Saeed
+    given-names: Muhammad
+    orcid: "https://orcid.org/0000-0002-7284-6908"
+  - family-names: Habib
+    given-names: Muhammad Salman
+    orcid: "https://orcid.org/0000-0003-3892-7234"
+  - family-names: Ullah
+    given-names: Mehran
+    orcid: "https://orcid.org/0000-0001-7633-8372"

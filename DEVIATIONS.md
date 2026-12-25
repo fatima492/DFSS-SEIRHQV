@@ -1,0 +1,12 @@
+# Deviations from ANALYSIS_PLAN.md
+All were made after the plan was hashed (sha256 36c2d354...). None changed a planned comparison, its data split or its primary measure.
+
+1. **Exploratory classifiers (after the planned test results had been seen).** The planned classifier (equal weights) did worse than persistence on the test seasons. Two variants were then added: weights and thresholds both calibrated on training seasons, and the class of the DFSS forecast. They use training data only for calibration, but the decision to try them was informed by the test results. They are marked exploratory everywhere.
+2. **Thresholds used in the scenarios.** The scenarios use the calibrated weights and thresholds of variant 1 and not the planned equal weights.
+3. **Step size.** Set B scenarios, defuzzification and delay runs use h = 0.1 day instead of 1 day, because the first runs showed a 12-13 % error of the NSFD scheme at h = 1. The San Juan part keeps daily steps for both inversion and forecast.
+4. **History before t = 0.** A first version used a constant history. It put more vaccinated persons into set A than its population. The delay stages now start empty.
+5. **Random tests of the theorems** (positivity, bound, convergence) and the case "set B, kappa = 1" were added.
+6. **Vectorization.** The San Juan code was rewritten with numba for speed; tuning, forecast errors and fuzzy numbers were identical to those of the first version.
+7. **Fuzzy inputs of set B (corrected before resubmission).** The first version propagated beta, gamma, eta and gammaH as four independent fuzzy numbers, although the range of beta had been derived from the published range of R0 at the centroid of gamma. This counted part of the uncertainty twice and widened the support of R0 from [1.00, 3.44] to [0.64, 8.75]. The fuzzy inputs are now R0, gamma, eta and gammaH, and beta is derived from them. The ratio of propagated to centroid peak hospital demand changed from 2.8 to 1.9, and all 0.5-cuts of the scenarios changed. Centroid results did not. Both alternatives (independent beta; only R0 fuzzy) are reported in results/synthetic.json.
+8. **Checks added.** Interior points of the alpha-cut boxes, and the case h = 1.5 days with a delay that is a multiple of the step.
+9. **Rounding and paths.** Two values that lie exactly on a rounding edge (1.515 and 2.125) are rounded up, so that they print the same with every library version. The scripts find the package folder themselves and can be started from any folder. No result changed.
